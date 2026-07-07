@@ -1,0 +1,31 @@
+# --- Du lieu ICNALE / audio (khong dua len repo) ---
+dataset/
+model/data for tuning/
+*.wav
+*.mp3
+*.tar.gz
+*.zip
+
+# --- Metadata co ban quyen transcript ICNALE (khong dang cong khai) ---
+metadata.csv
+
+# --- Checkpoint model (qua nang cho GitHub) ---
+*.pt
+*.pth
+*.ckpt
+
+# --- Moi truong Python & rac ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Cong cu / OS ---
+.claude/
+.DS_Store
+Thumbs.db
+
+# --- Tai lieu chua thong tin ca nhan / khong lien quan de tai ---
+tài liệu/TMDT-K.CNTT-NCKH SV - ASA.docx
+tài liệu/Thong-tin-ung-vien_BM-QTNL-043_BH5.docx

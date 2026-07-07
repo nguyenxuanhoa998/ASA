@@ -1,0 +1,19 @@
+# PyTorch — cai ban CUDA phu hop voi GPU cua ban tu https://pytorch.org/get-started/locally/
+# VD (CUDA 12.x): pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.8
+
+transformers>=5.0
+huggingface-hub>=1.0
+tokenizers>=0.22
+safetensors>=0.8
+
+pandas>=2.2
+numpy>=2.0
+scipy>=1.14
+scikit-learn>=1.5
+
+soundfile>=0.13
+
+# ASR local (buoc chuan bi transcript / doi chieu du lieu)
+faster-whisper>=1.2
+ctranslate2>=4.6
