@@ -1,0 +1,31 @@
+2026-07-15 16:36:02 [INFO] Device: cuda
+2026-07-15 16:36:02 [INFO] GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+2026-07-15 16:36:02 [INFO] Split train: 2679 mau
+2026-07-15 16:36:02 [INFO] Split val: 570 mau
+2026-07-15 16:36:02 [INFO] Split test: 564 mau
+2026-07-15 16:36:05 [INFO] Chay smoke test Tier 1 (joint) truoc khi train full...
+2026-07-15 16:36:07 [INFO] Da nap 'wav2vec2' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt (epoch 4).
+2026-07-15 16:36:07 [INFO] Da nap 'bert' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt (epoch 6).
+2026-07-15 16:36:07 [INFO] Da nap 'pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt (epoch 4).
+2026-07-15 16:36:07 [INFO] Da nap 'pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt (epoch 6).
+2026-07-15 16:36:10 [INFO] [Tier 1] Smoke test OK voi batch_size=2, max_audio_seconds=60.0
+2026-07-15 16:36:10 [INFO] Cau hinh cuoi cung: {'audio_model_name': 'facebook/wav2vec2-base', 'text_model_name': 'bert-base-uncased', 'audio_checkpoint': 'model/experiments/baseline_audio_ft_aug/best_model.pt', 'text_checkpoint': 'model/experiments/text_bert/best_model.pt', 'max_audio_seconds': 60.0, 'sampling_rate': 16000, 'max_text_length': 512, 'unfreeze_audio_top_n': 0, 'unfreeze_text_top_n': 0, 'batch_size': 2, 'grad_accum_steps': 8, 'lr_head': 0.0001, 'lr_encoder': 1e-05, 'weight_decay': 0.05, 'dropout': 0.3, 'attn_hidden': 256, 'num_heads': 8, 'max_epochs': 30, 'patience': 5, 'seed': 42, 'fp16': True, 'gradient_checkpointing': True, 'num_workers': 0, 'smoke_test_batches': 2, 'debug_max_samples': 0, 'output_dir': 'model/experiments/multimodal_fusion', 'feature_cache_mode': False, 'force_feature_cache': False}
+2026-07-15 16:36:10 [INFO] Class weights (A2_0,B1_1,B1_2,B2_0): [2.3834519386291504, 1.0750401020050049, 0.5097032189369202, 1.4528199434280396]
+2026-07-15 16:36:10 [INFO] ==> Dung TIER 1: joint fine-tuning (audio + text dong thoi).
+2026-07-15 16:36:12 [INFO] Da nap 'wav2vec2' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt (epoch 4).
+2026-07-15 16:36:13 [INFO] Da nap 'bert' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt (epoch 6).
+2026-07-15 16:36:13 [INFO] Da nap 'pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt (epoch 4).
+2026-07-15 16:36:13 [INFO] Da nap 'pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt (epoch 6).
+2026-07-15 16:46:03 [INFO] Epoch 1/30 | train_loss=0.3376 | val_qwk=0.4148 | val_macro_acc=0.4205 | val_adjacent_acc=0.9035
+2026-07-15 16:46:04 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.4148), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt
+2026-07-15 16:55:58 [INFO] Epoch 2/30 | train_loss=0.2705 | val_qwk=0.4085 | val_macro_acc=0.4390 | val_adjacent_acc=0.9018
+2026-07-15 17:05:50 [INFO] Epoch 3/30 | train_loss=0.2442 | val_qwk=0.4249 | val_macro_acc=0.4525 | val_adjacent_acc=0.8825
+2026-07-15 17:05:51 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.4249), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt
+2026-07-15 17:15:42 [INFO] Epoch 4/30 | train_loss=0.2352 | val_qwk=0.3879 | val_macro_acc=0.4148 | val_adjacent_acc=0.8947
+2026-07-15 17:25:33 [INFO] Epoch 5/30 | train_loss=0.2081 | val_qwk=0.3834 | val_macro_acc=0.4021 | val_adjacent_acc=0.9070
+2026-07-15 17:35:22 [INFO] Epoch 6/30 | train_loss=0.1975 | val_qwk=0.3527 | val_macro_acc=0.3971 | val_adjacent_acc=0.8807
+2026-07-15 17:45:12 [INFO] Epoch 7/30 | train_loss=0.1856 | val_qwk=0.3746 | val_macro_acc=0.4056 | val_adjacent_acc=0.8807
+2026-07-15 17:55:02 [INFO] Epoch 8/30 | train_loss=0.1609 | val_qwk=0.3700 | val_macro_acc=0.4140 | val_adjacent_acc=0.8789
+2026-07-15 17:55:02 [INFO] Early stopping tai epoch 8 (khong cai thien sau 5 epoch).
+2026-07-15 17:55:02 [INFO] Da nap lai checkpoint tot nhat (epoch 3) de danh gia cuoi cung.
+2026-07-15 17:58:24 [INFO] Da ghi ket qua vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\results.json (che do da dung: tier1_joint)

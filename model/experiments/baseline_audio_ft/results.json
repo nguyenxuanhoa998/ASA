@@ -1,0 +1,153 @@
+{
+  "config": {
+    "model_name": "facebook/wav2vec2-base",
+    "unfreeze_top_n_layers": 4,
+    "max_audio_seconds": 60.0,
+    "sampling_rate": 16000,
+    "batch_size": 4,
+    "grad_accum_steps": 6,
+    "lr_head": 0.0001,
+    "lr_encoder": 1e-05,
+    "weight_decay": 0.01,
+    "max_epochs": 30,
+    "patience": 8,
+    "seed": 42,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "num_workers": 0,
+    "attn_hidden": 256,
+    "dropout": 0.1,
+    "smoke_test_batches": 2,
+    "debug_max_samples": 0,
+    "output_dir": "model/experiments/baseline_audio_ft"
+  },
+  "best_epoch": 14,
+  "best_val_qwk": 0.26577071066609004,
+  "val_metrics": {
+    "pcc": 0.2711829643151127,
+    "rmse": 1.1058060487914956,
+    "macro_accuracy": 0.39934704846131724,
+    "adjacent_accuracy": 0.8122807017543859,
+    "qwk": 0.26577071066609004
+  },
+  "val_per_band": [
+    {
+      "band": "A2_0",
+      "n": 61,
+      "accuracy": 0.36065573770491804,
+      "adjacent_accuracy": 0.6885245901639344,
+      "rmse": 1.4084056792618558
+    },
+    {
+      "band": "B1_1",
+      "n": 133,
+      "accuracy": 0.38345864661654133,
+      "adjacent_accuracy": 0.9172932330827067,
+      "rmse": 0.9298718482325069
+    },
+    {
+      "band": "B1_2",
+      "n": 280,
+      "accuracy": 0.5928571428571429,
+      "adjacent_accuracy": 0.85,
+      "rmse": 0.9258200997725514
+    },
+    {
+      "band": "B2_0",
+      "n": 96,
+      "accuracy": 0.2604166666666667,
+      "adjacent_accuracy": 0.6354166666666666,
+      "rmse": 1.5172617880027603
+    }
+  ],
+  "val_confusion_matrix": [
+    [
+      22,
+      20,
+      14,
+      5
+    ],
+    [
+      29,
+      51,
+      42,
+      11
+    ],
+    [
+      42,
+      33,
+      166,
+      39
+    ],
+    [
+      9,
+      26,
+      36,
+      25
+    ]
+  ],
+  "test_metrics": {
+    "pcc": 0.20760623419379554,
+    "rmse": 1.1454504518261157,
+    "macro_accuracy": 0.32284687642566084,
+    "adjacent_accuracy": 0.7854609929078015,
+    "qwk": 0.20159466811543747
+  },
+  "test_per_band": [
+    {
+      "band": "A2_0",
+      "n": 61,
+      "accuracy": 0.26229508196721313,
+      "adjacent_accuracy": 0.639344262295082,
+      "rmse": 1.3789993996598748
+    },
+    {
+      "band": "B1_1",
+      "n": 129,
+      "accuracy": 0.37209302325581395,
+      "adjacent_accuracy": 0.8992248062015504,
+      "rmse": 0.9644856443408242
+    },
+    {
+      "band": "B1_2",
+      "n": 278,
+      "accuracy": 0.5215827338129496,
+      "adjacent_accuracy": 0.7877697841726619,
+      "rmse": 1.0559867014641162
+    },
+    {
+      "band": "B2_0",
+      "n": 96,
+      "accuracy": 0.13541666666666666,
+      "adjacent_accuracy": 0.71875,
+      "rmse": 1.4215601757693317
+    }
+  ],
+  "test_confusion_matrix": [
+    [
+      16,
+      23,
+      21,
+      1
+    ],
+    [
+      23,
+      48,
+      45,
+      13
+    ],
+    [
+      59,
+      38,
+      145,
+      36
+    ],
+    [
+      6,
+      21,
+      56,
+      13
+    ]
+  ],
+  "note": "Danh gia truc tiep tu checkpoint co san (khong train them, training bi dung giua chung do RAM crash o epoch 15)."
+}

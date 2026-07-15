@@ -5,6 +5,7 @@ Danh gia speaker-disjoint tren split co san trong model/metadata.csv (khong chia
 """
 
 import argparse
+import gc
 import json
 import logging
 import random
@@ -22,14 +23,15 @@ import torch.nn.functional as F
 from scipy.stats import pearsonr
 from sklearn.metrics import balanced_accuracy_score, cohen_kappa_score, confusion_matrix
 from torch.utils.data import DataLoader, Dataset
+from tqdm import tqdm
 from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2Model
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 METADATA_CSV = PROJECT_ROOT / "model" / "metadata.csv"
-OUTPUT_DIR = PROJECT_ROOT / "model" / "experiments" / "baseline_audio"
 
 CEFR_BANDS = ["A2_0", "B1_1", "B1_2", "B2_0"]
 NUM_CLASSES = len(CEFR_BANDS)
+AUDIO_SECONDS_FALLBACK = [45.0, 40.0, 30.0]  # thang giam khi OOM sau khi da giam batch_size xuong 1
 
 
 # --------------------------------------------------------------------------- #
@@ -56,6 +58,18 @@ class Config:
     dropout: float = 0.1
     smoke_test_batches: int = 2
     debug_max_samples: int = 0  # 0 = dung toan bo du lieu; >0 chi de test nhanh pipeline
+    output_dir: str = "model/experiments/baseline_audio"  # tuong doi so voi project root (hoac duong dan tuyet doi)
+
+    # --- Data augmentation (chi ap dung khi train, tat khi eval) ---
+    augment: bool = False
+    spec_augment_time_prob: float = 0.08
+    spec_augment_time_length: int = 10
+    spec_augment_feature_prob: float = 0.08
+    spec_augment_feature_length: int = 64
+    noise_prob: float = 0.3
+    noise_std: float = 0.005
+    speed_perturb_prob: float = 0.3
+    speed_perturb_range: float = 0.1  # +-10%
 
 
 def set_seed(seed: int):
@@ -99,11 +113,34 @@ def crop_or_pad(wav: np.ndarray, max_samples: int, random_crop: bool) -> np.ndar
     return wav
 
 
+def apply_speed_perturb(wav: np.ndarray, rate: float) -> np.ndarray:
+    """Thay doi toc do (va cao do) bang resample tuyen tinh don gian, khong can librosa/torchaudio."""
+    if rate == 1.0 or len(wav) < 2:
+        return wav
+    n_old = len(wav)
+    n_new = max(1, int(round(n_old / rate)))
+    old_idx = np.linspace(0, n_old - 1, num=n_old)
+    new_idx = np.linspace(0, n_old - 1, num=n_new)
+    return np.interp(new_idx, old_idx, wav).astype(np.float32)
+
+
+def apply_waveform_augment(wav: np.ndarray, config: "Config") -> np.ndarray:
+    """Speed perturbation +-X% va nhieu Gaussian nhe, chi goi khi train va config.augment=True."""
+    if random.random() < config.speed_perturb_prob:
+        rate = random.uniform(1 - config.speed_perturb_range, 1 + config.speed_perturb_range)
+        wav = apply_speed_perturb(wav, rate)
+    if random.random() < config.noise_prob:
+        noise = np.random.randn(len(wav)).astype(np.float32) * config.noise_std
+        wav = wav + noise
+    return wav
+
+
 class ICNALEAudioDataset(Dataset):
     def __init__(self, df: pd.DataFrame, config: Config, train: bool):
         self.rows = df.reset_index(drop=True)
         self.max_samples = int(config.max_audio_seconds * config.sampling_rate)
         self.train = train
+        self.config = config
 
     def __len__(self):
         return len(self.rows)
@@ -113,6 +150,8 @@ class ICNALEAudioDataset(Dataset):
         wav, _ = sf.read(str(PROJECT_ROOT / row["audio_path"]), dtype="float32", always_2d=False)
         if wav.ndim > 1:
             wav = wav.mean(axis=1)
+        if self.train and self.config.augment:
+            wav = apply_waveform_augment(wav, self.config)
         wav = crop_or_pad(wav, self.max_samples, random_crop=self.train)
         return {
             "waveform": wav,
@@ -200,6 +239,15 @@ class ASAAudioModel(nn.Module):
         self.wav2vec2 = Wav2Vec2Model.from_pretrained(config.model_name)
         self.wav2vec2.freeze_feature_encoder()
         self._apply_layer_freezing(config.unfreeze_top_n_layers)
+
+        if config.augment:
+            # SpecAugment tich hop san cua HF: ap dung tren hidden_states (sau feature_projection,
+            # truoc encoder), tu dong CHI bat khi model.training=True (xem Wav2Vec2Model._mask_hidden_states).
+            self.wav2vec2.config.apply_spec_augment = True
+            self.wav2vec2.config.mask_time_prob = config.spec_augment_time_prob
+            self.wav2vec2.config.mask_time_length = config.spec_augment_time_length
+            self.wav2vec2.config.mask_feature_prob = config.spec_augment_feature_prob
+            self.wav2vec2.config.mask_feature_length = config.spec_augment_feature_length
 
         if config.gradient_checkpointing and config.unfreeze_top_n_layers > 0:
             self.wav2vec2.gradient_checkpointing_enable()
@@ -344,9 +392,13 @@ def evaluate(model, loader, device, config):
         all_preds.extend(preds.cpu().tolist())
         all_labels.extend(batch["labels"].tolist())
         all_bands.extend(batch["bands"])
+        del batch, input_values, attention_mask, logits, preds
     overall = compute_overall_metrics(all_labels, all_preds)
     per_band = compute_per_band_metrics(all_labels, all_preds, all_bands)
     cm_str, cm_list = format_confusion_matrix(all_labels, all_preds)
+    gc.collect()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
     return {
         "overall": overall,
         "per_band": per_band,
@@ -394,6 +446,7 @@ def try_smoke_test(config: Config, splits, feature_extractor, device, logger):
     evaluate(model, val_loader, device, config)
 
     del model, optimizer, scaler, train_loader, val_loader
+    gc.collect()
     if device.type == "cuda":
         torch.cuda.empty_cache()
     logger.info(f"Smoke test OK voi batch_size={config.batch_size}, max_audio_seconds={config.max_audio_seconds}")
@@ -414,19 +467,22 @@ def find_working_config(config: Config, splits, feature_extractor, device, logge
                 working.grad_accum_steps = max(1, round(effective_batch_target / working.batch_size))
                 logger.warning(f"OOM trong smoke test -> giam batch_size xuong {working.batch_size}, "
                                 f"grad_accum_steps={working.grad_accum_steps}")
-            elif working.max_audio_seconds > 10:
-                working.max_audio_seconds = max(10.0, working.max_audio_seconds - 5.0)
-                logger.warning(f"OOM trong smoke test -> giam max_audio_seconds xuong {working.max_audio_seconds}")
             else:
-                raise RuntimeError(
-                    "Khong tim duoc cau hinh tranh OOM ngay ca voi batch_size=1 va max_audio_seconds=10s"
-                )
+                next_values = [v for v in AUDIO_SECONDS_FALLBACK if v < working.max_audio_seconds]
+                if next_values:
+                    working.max_audio_seconds = max(next_values)
+                    logger.warning(f"OOM trong smoke test -> giam max_audio_seconds xuong {working.max_audio_seconds}")
+                else:
+                    raise RuntimeError(
+                        f"Khong tim duoc cau hinh tranh OOM ngay ca voi batch_size=1 va "
+                        f"max_audio_seconds={min(AUDIO_SECONDS_FALLBACK)}s"
+                    )
 
 
 # --------------------------------------------------------------------------- #
 # Training
 # --------------------------------------------------------------------------- #
-def train(config: Config, splits, feature_extractor, device, logger):
+def train(config: Config, splits, feature_extractor, device, logger, output_dir: Path):
     train_loader = build_loader(splits["train"], config, train=True, feature_extractor=feature_extractor)
     val_loader = build_loader(splits["val"], config, train=False, feature_extractor=feature_extractor)
     test_loader = build_loader(splits["test"], config, train=False, feature_extractor=feature_extractor)
@@ -449,8 +505,8 @@ def train(config: Config, splits, feature_extractor, device, logger):
     epochs_without_improve = 0
     history = []
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    best_ckpt_path = OUTPUT_DIR / "best_model.pt"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    best_ckpt_path = output_dir / "best_model.pt"
 
     for epoch in range(1, config.max_epochs + 1):
         model.train()
@@ -459,7 +515,14 @@ def train(config: Config, splits, feature_extractor, device, logger):
         pending_grads = False
         optimizer.zero_grad()
 
-        for step, batch in enumerate(train_loader):
+        pbar = tqdm(
+            train_loader,
+            desc=f"Epoch {epoch}/{config.max_epochs}",
+            file=sys.stdout,
+            dynamic_ncols=True,
+            leave=False,
+        )
+        for step, batch in enumerate(pbar):
             input_values = batch["input_values"].to(device)
             attention_mask = batch["attention_mask"].to(device)
             labels = batch["labels"].to(device)
@@ -469,15 +532,27 @@ def train(config: Config, splits, feature_extractor, device, logger):
                 loss = corn_loss(logits, labels, class_weights, NUM_CLASSES) / config.grad_accum_steps
 
             scaler.scale(loss).backward()
-            running_loss += loss.item() * config.grad_accum_steps
+            batch_loss = loss.item() * config.grad_accum_steps
+            running_loss += batch_loss
             n_steps += 1
             pending_grads = True
+            pbar.set_postfix(loss=f"{batch_loss:.4f}", avg_loss=f"{running_loss / n_steps:.4f}")
 
             if (step + 1) % config.grad_accum_steps == 0:
                 scaler.step(optimizer)
                 scaler.update()
                 optimizer.zero_grad()
                 pending_grads = False
+
+            # giai phong tham chieu toi tensor/graph cua batch nay ngay, tranh tich tu qua nhieu step
+            del batch, input_values, attention_mask, labels, logits, loss
+
+            if (step + 1) % 100 == 0:
+                gc.collect()
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
+        pbar.close()
+        del pbar
 
         # flush gradient con lai cuoi epoch (chi khi n_steps khong chia het cho grad_accum_steps)
         if pending_grads:
@@ -507,6 +582,11 @@ def train(config: Config, splits, feature_extractor, device, logger):
                 logger.info(f"Early stopping tai epoch {epoch} (khong cai thien sau {config.patience} epoch).")
                 break
 
+        # don RAM/VRAM cuoi moi epoch, tranh tich tu qua nhieu epoch dai (nguyen nhan MemoryError truoc do)
+        gc.collect()
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+
     # danh gia cuoi cung bang checkpoint tot nhat
     checkpoint = torch.load(best_ckpt_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model_state_dict"])
@@ -525,27 +605,27 @@ def train(config: Config, splits, feature_extractor, device, logger):
 
 
 def print_report(name, result):
-    print(f"\n=== Ket qua tren {name} ===")
+    print(f"\n=== Ket qua tren {name} ===", flush=True)
     for k, v in result["overall"].items():
-        print(f"  {k}: {v:.4f}" if isinstance(v, float) else f"  {k}: {v}")
-    print(f"\nBang metric theo band ({name}):")
-    print(format_per_band_table(result["per_band"]))
-    print(f"\nConfusion matrix ({name}):")
-    print(result["confusion_matrix_str"])
+        print(f"  {k}: {v:.4f}" if isinstance(v, float) else f"  {k}: {v}", flush=True)
+    print(f"\nBang metric theo band ({name}):", flush=True)
+    print(format_per_band_table(result["per_band"]), flush=True)
+    print(f"\nConfusion matrix ({name}):", flush=True)
+    print(result["confusion_matrix_str"], flush=True)
 
 
 # --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
-def build_logger():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+def build_logger(output_dir: Path):
+    output_dir.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger("train_baseline_audio")
     logger.setLevel(logging.INFO)
     logger.handlers.clear()
 
     fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
 
-    file_handler = logging.FileHandler(OUTPUT_DIR / "train.log", mode="w", encoding="utf-8")
+    file_handler = logging.FileHandler(output_dir / "train.log", mode="w", encoding="utf-8")
     file_handler.setFormatter(fmt)
     logger.addHandler(file_handler)
 
@@ -571,7 +651,10 @@ def parse_args() -> Config:
 
 def main():
     config = parse_args()
-    logger = build_logger()
+    output_dir = Path(config.output_dir)
+    if not output_dir.is_absolute():
+        output_dir = PROJECT_ROOT / output_dir
+    logger = build_logger(output_dir)
     set_seed(config.seed)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -591,7 +674,7 @@ def main():
     config = find_working_config(config, splits, feature_extractor, device, logger)
     logger.info(f"Cau hinh cuoi cung: {asdict(config)}")
 
-    result = train(config, splits, feature_extractor, device, logger)
+    result = train(config, splits, feature_extractor, device, logger, output_dir)
 
     print_report("VAL", result["val"])
     print_report("TEST", result["test"])
@@ -608,7 +691,7 @@ def main():
         "test_per_band": result["test"]["per_band"],
         "test_confusion_matrix": result["test"]["confusion_matrix"],
     }
-    results_path = OUTPUT_DIR / "results.json"
+    results_path = output_dir / "results.json"
     with results_path.open("w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     logger.info(f"Da ghi ket qua vao {results_path}")

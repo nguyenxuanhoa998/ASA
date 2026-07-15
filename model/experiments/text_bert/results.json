@@ -1,0 +1,272 @@
+{
+  "config": {
+    "model_name": "bert-base-uncased",
+    "max_length": 512,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "lr_head": 0.0001,
+    "lr_bert": 2e-05,
+    "weight_decay": 0.05,
+    "max_epochs": 30,
+    "patience": 5,
+    "seed": 42,
+    "fp16": true,
+    "num_workers": 0,
+    "attn_hidden": 256,
+    "dropout": 0.3,
+    "smoke_test_batches": 2,
+    "debug_max_samples": 0,
+    "output_dir": "model/experiments/text_bert"
+  },
+  "best_epoch": 6,
+  "best_val_qwk": 0.3924314890702837,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.61784899021898,
+      "val_overall": {
+        "pcc": 0.2313010223849148,
+        "rmse": 1.006993092190457,
+        "macro_accuracy": 0.3173872180451128,
+        "adjacent_accuracy": 0.8701754385964913,
+        "qwk": 0.1392472528333829
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5842198717097441,
+      "val_overall": {
+        "pcc": 0.3111349342712438,
+        "rmse": 0.8408433527474954,
+        "macro_accuracy": 0.30657894736842106,
+        "adjacent_accuracy": 0.9298245614035088,
+        "qwk": 0.2481490936941536
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5473298545749414,
+      "val_overall": {
+        "pcc": 0.3659314960506292,
+        "rmse": 0.9769267960867286,
+        "macro_accuracy": 0.35968654987879534,
+        "adjacent_accuracy": 0.8964912280701754,
+        "qwk": 0.33438944914544777
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5003785608070237,
+      "val_overall": {
+        "pcc": 0.3156453055905354,
+        "rmse": 1.187655806953123,
+        "macro_accuracy": 0.35679651228481035,
+        "adjacent_accuracy": 0.7982456140350878,
+        "qwk": 0.21607668859626616
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4651888298491637,
+      "val_overall": {
+        "pcc": 0.3309425140507,
+        "rmse": 1.0546471930244663,
+        "macro_accuracy": 0.3720930142980402,
+        "adjacent_accuracy": 0.843859649122807,
+        "qwk": 0.2847048204933317
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4114439695896137,
+      "val_overall": {
+        "pcc": 0.39643603445163955,
+        "rmse": 1.0078638170329415,
+        "macro_accuracy": 0.39390323914293934,
+        "adjacent_accuracy": 0.8807017543859649,
+        "qwk": 0.3924314890702837
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3484407579969792,
+      "val_overall": {
+        "pcc": 0.32909806351607024,
+        "rmse": 1.1113450046219877,
+        "macro_accuracy": 0.36491407822835775,
+        "adjacent_accuracy": 0.8473684210526315,
+        "qwk": 0.29605186986222076
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2971374786325863,
+      "val_overall": {
+        "pcc": 0.35835078242165214,
+        "rmse": 1.0776843270512613,
+        "macro_accuracy": 0.3886291676938247,
+        "adjacent_accuracy": 0.856140350877193,
+        "qwk": 0.3211575618233433
+      }
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2433388787100003,
+      "val_overall": {
+        "pcc": 0.30817596361173977,
+        "rmse": 1.0768700584597093,
+        "macro_accuracy": 0.372574687230371,
+        "adjacent_accuracy": 0.8526315789473684,
+        "qwk": 0.29188421159462785
+      }
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.2062428934677016,
+      "val_overall": {
+        "pcc": 0.33836929828349144,
+        "rmse": 1.1531801946805662,
+        "macro_accuracy": 0.35956258474053987,
+        "adjacent_accuracy": 0.8368421052631579,
+        "qwk": 0.2967979453726941
+      }
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1823344360593529,
+      "val_overall": {
+        "pcc": 0.361825415239276,
+        "rmse": 1.0970454739571303,
+        "macro_accuracy": 0.39596917498664697,
+        "adjacent_accuracy": 0.8491228070175438,
+        "qwk": 0.3451896508414972
+      }
+    }
+  ],
+  "val_metrics": {
+    "pcc": 0.39643603445163955,
+    "rmse": 1.0078638170329415,
+    "macro_accuracy": 0.39390323914293934,
+    "adjacent_accuracy": 0.8807017543859649,
+    "qwk": 0.3924314890702837
+  },
+  "val_per_band": [
+    {
+      "band": "A2_0",
+      "n": 61,
+      "accuracy": 0.18032786885245902,
+      "adjacent_accuracy": 0.7213114754098361,
+      "rmse": 1.4084056792618558
+    },
+    {
+      "band": "B1_1",
+      "n": 133,
+      "accuracy": 0.518796992481203,
+      "adjacent_accuracy": 0.8646616541353384,
+      "rmse": 0.9419225260671824
+    },
+    {
+      "band": "B1_2",
+      "n": 280,
+      "accuracy": 0.30357142857142855,
+      "adjacent_accuracy": 0.95,
+      "rmse": 0.9200155278192708
+    },
+    {
+      "band": "B2_0",
+      "n": 96,
+      "accuracy": 0.5729166666666666,
+      "adjacent_accuracy": 0.8020833333333334,
+      "rmse": 1.0358169078880044
+    }
+  ],
+  "val_confusion_matrix": [
+    [
+      11,
+      33,
+      13,
+      4
+    ],
+    [
+      14,
+      69,
+      32,
+      18
+    ],
+    [
+      14,
+      81,
+      85,
+      100
+    ],
+    [
+      1,
+      18,
+      22,
+      55
+    ]
+  ],
+  "test_metrics": {
+    "pcc": 0.3336719438504456,
+    "rmse": 1.0552133326038695,
+    "macro_accuracy": 0.37458004431376746,
+    "adjacent_accuracy": 0.8634751773049646,
+    "qwk": 0.32933170238469434
+  },
+  "test_per_band": [
+    {
+      "band": "A2_0",
+      "n": 61,
+      "accuracy": 0.08196721311475409,
+      "adjacent_accuracy": 0.6557377049180327,
+      "rmse": 1.6144836255128698
+    },
+    {
+      "band": "B1_1",
+      "n": 129,
+      "accuracy": 0.5581395348837209,
+      "adjacent_accuracy": 0.8294573643410853,
+      "rmse": 0.9764672918705589
+    },
+    {
+      "band": "B1_2",
+      "n": 278,
+      "accuracy": 0.31654676258992803,
+      "adjacent_accuracy": 0.9532374100719424,
+      "rmse": 0.9076017888888521
+    },
+    {
+      "band": "B2_0",
+      "n": 96,
+      "accuracy": 0.5416666666666666,
+      "adjacent_accuracy": 0.78125,
+      "rmse": 1.103970108290981
+    }
+  ],
+  "test_confusion_matrix": [
+    [
+      5,
+      35,
+      13,
+      8
+    ],
+    [
+      12,
+      72,
+      23,
+      22
+    ],
+    [
+      13,
+      76,
+      88,
+      101
+    ],
+    [
+      2,
+      19,
+      23,
+      52
+    ]
+  ]
+}

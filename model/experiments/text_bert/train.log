@@ -1,0 +1,27 @@
+2026-07-15 15:59:57 [INFO] Device: cuda
+2026-07-15 15:59:57 [INFO] GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+2026-07-15 15:59:57 [INFO] Split train: 2679 mau
+2026-07-15 15:59:57 [INFO] Split val: 570 mau
+2026-07-15 15:59:57 [INFO] Split test: 564 mau
+2026-07-15 15:59:59 [INFO] Chay smoke test truoc khi train full...
+2026-07-15 16:00:02 [INFO] Smoke test OK voi batch_size=16
+2026-07-15 16:00:02 [INFO] Cau hinh cuoi cung: {'model_name': 'bert-base-uncased', 'max_length': 512, 'batch_size': 16, 'grad_accum_steps': 2, 'lr_head': 0.0001, 'lr_bert': 2e-05, 'weight_decay': 0.05, 'max_epochs': 30, 'patience': 5, 'seed': 42, 'fp16': True, 'num_workers': 0, 'attn_hidden': 256, 'dropout': 0.3, 'smoke_test_batches': 2, 'debug_max_samples': 0, 'output_dir': 'model/experiments/text_bert'}
+2026-07-15 16:00:03 [INFO] Class weights (A2_0,B1_1,B1_2,B2_0): [2.3834519386291504, 1.0750401020050049, 0.5097032189369202, 1.4528199434280396]
+2026-07-15 16:00:47 [INFO] Epoch 1/30 | train_loss=0.6178 | val_qwk=0.1392 | val_macro_acc=0.3174 | val_adjacent_acc=0.8702
+2026-07-15 16:00:47 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.1392), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt
+2026-07-15 16:01:31 [INFO] Epoch 2/30 | train_loss=0.5842 | val_qwk=0.2481 | val_macro_acc=0.3066 | val_adjacent_acc=0.9298
+2026-07-15 16:01:31 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.2481), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt
+2026-07-15 16:02:18 [INFO] Epoch 3/30 | train_loss=0.5473 | val_qwk=0.3344 | val_macro_acc=0.3597 | val_adjacent_acc=0.8965
+2026-07-15 16:02:19 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.3344), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt
+2026-07-15 16:03:03 [INFO] Epoch 4/30 | train_loss=0.5004 | val_qwk=0.2161 | val_macro_acc=0.3568 | val_adjacent_acc=0.7982
+2026-07-15 16:03:48 [INFO] Epoch 5/30 | train_loss=0.4652 | val_qwk=0.2847 | val_macro_acc=0.3721 | val_adjacent_acc=0.8439
+2026-07-15 16:04:31 [INFO] Epoch 6/30 | train_loss=0.4114 | val_qwk=0.3924 | val_macro_acc=0.3939 | val_adjacent_acc=0.8807
+2026-07-15 16:04:32 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.3924), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\best_model.pt
+2026-07-15 16:05:16 [INFO] Epoch 7/30 | train_loss=0.3484 | val_qwk=0.2961 | val_macro_acc=0.3649 | val_adjacent_acc=0.8474
+2026-07-15 16:06:04 [INFO] Epoch 8/30 | train_loss=0.2971 | val_qwk=0.3212 | val_macro_acc=0.3886 | val_adjacent_acc=0.8561
+2026-07-15 16:06:50 [INFO] Epoch 9/30 | train_loss=0.2433 | val_qwk=0.2919 | val_macro_acc=0.3726 | val_adjacent_acc=0.8526
+2026-07-15 16:07:36 [INFO] Epoch 10/30 | train_loss=0.2062 | val_qwk=0.2968 | val_macro_acc=0.3596 | val_adjacent_acc=0.8368
+2026-07-15 16:08:20 [INFO] Epoch 11/30 | train_loss=0.1823 | val_qwk=0.3452 | val_macro_acc=0.3960 | val_adjacent_acc=0.8491
+2026-07-15 16:08:20 [INFO] Early stopping tai epoch 11 (khong cai thien sau 5 epoch).
+2026-07-15 16:08:20 [INFO] Da nap lai checkpoint tot nhat (epoch 6) de danh gia cuoi cung.
+2026-07-15 16:08:25 [INFO] Da ghi ket qua vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\text_bert\results.json

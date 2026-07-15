@@ -1,0 +1,35 @@
+{
+  "model_used": "large-v3",
+  "compute_type": "int8_float16",
+  "oom_fallback_happened": false,
+  "total_samples": 4413,
+  "n_missing_audio": 0,
+  "n_transcribe_errors": 0,
+  "n_no_gold_transcript": 1,
+  "n_no_whisper_transcript": 0,
+  "n_used_for_wer": 4412,
+  "overall_wer": 0.2622883809653575,
+  "per_band_wer": {
+    "A2_0": {
+      "n": 403,
+      "wer": 0.3356626177152996
+    },
+    "B1_1": {
+      "n": 884,
+      "wer": 0.34089100561777735
+    },
+    "B1_2": {
+      "n": 1872,
+      "wer": 0.2724907028461438
+    },
+    "B2_0": {
+      "n": 653,
+      "wer": 0.2361219267994215
+    },
+    "NA": {
+      "n": 600,
+      "wer": 0.15816907055623586
+    }
+  },
+  "note": "Da sua loi pandas doc chuoi 'NA' (band ENS) thanh NaN khi tinh WER theo band."
+}

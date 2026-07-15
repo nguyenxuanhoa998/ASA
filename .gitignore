@@ -8,6 +8,7 @@ model/data for tuning/
 
 # --- Metadata co ban quyen transcript ICNALE (khong dang cong khai) ---
 metadata.csv
+metadata_whisper.csv
 
 # --- Checkpoint model (qua nang cho GitHub) ---
 *.pt
@@ -21,6 +22,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# --- Log console day tqdm (trung lap noi dung voi train.log, chi de xem live khi chay) ---
+train_console.log
+
 # --- Cong cu / OS ---
 .claude/
 .DS_Store
@@ -29,3 +33,4 @@ Thumbs.db
 # --- Tai lieu chua thong tin ca nhan / khong lien quan de tai ---
 tài liệu/TMDT-K.CNTT-NCKH SV - ASA.docx
 tài liệu/Thong-tin-ung-vien_BM-QTNL-043_BH5.docx
+tài liệu/Bao_cao_tam_thoi_Giai_doan_1-2_ASA_10-07-2026.docx

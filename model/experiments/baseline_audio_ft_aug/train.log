@@ -1,0 +1,28 @@
+2026-07-10 00:55:37 [INFO] Device: cuda
+2026-07-10 00:55:37 [INFO] GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+2026-07-10 00:55:37 [INFO] Split train: 2679 mau
+2026-07-10 00:55:37 [INFO] Split val: 570 mau
+2026-07-10 00:55:37 [INFO] Split test: 564 mau
+2026-07-10 00:55:38 [INFO] Chay smoke test truoc khi train full...
+2026-07-10 00:55:46 [INFO] Smoke test OK voi batch_size=4, max_audio_seconds=60.0
+2026-07-10 00:55:46 [INFO] Cau hinh cuoi cung: {'model_name': 'facebook/wav2vec2-base', 'unfreeze_top_n_layers': 4, 'max_audio_seconds': 60.0, 'sampling_rate': 16000, 'batch_size': 4, 'grad_accum_steps': 6, 'lr_head': 0.0001, 'lr_encoder': 1e-05, 'weight_decay': 0.05, 'max_epochs': 30, 'patience': 8, 'seed': 42, 'fp16': True, 'gradient_checkpointing': True, 'num_workers': 0, 'attn_hidden': 256, 'dropout': 0.3, 'smoke_test_batches': 2, 'debug_max_samples': 0, 'output_dir': 'model/experiments/baseline_audio_ft_aug', 'augment': True, 'spec_augment_time_prob': 0.08, 'spec_augment_time_length': 10, 'spec_augment_feature_prob': 0.08, 'spec_augment_feature_length': 64, 'noise_prob': 0.3, 'noise_std': 0.005, 'speed_perturb_prob': 0.3, 'speed_perturb_range': 0.1}
+2026-07-10 00:55:47 [INFO] Class weights (A2_0,B1_1,B1_2,B2_0): [2.3834519386291504, 1.0750401020050049, 0.5097032189369202, 1.4528199434280396]
+2026-07-10 01:26:42 [INFO] Epoch 1/30 | train_loss=0.6240 | val_qwk=0.1337 | val_macro_acc=0.2760 | val_adjacent_acc=0.9000
+2026-07-10 01:26:42 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.1337), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt
+2026-07-10 01:58:13 [INFO] Epoch 2/30 | train_loss=0.6017 | val_qwk=0.2023 | val_macro_acc=0.2835 | val_adjacent_acc=0.9228
+2026-07-10 01:58:14 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.2023), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt
+2026-07-10 02:29:47 [INFO] Epoch 3/30 | train_loss=0.5773 | val_qwk=0.2585 | val_macro_acc=0.3292 | val_adjacent_acc=0.8825
+2026-07-10 02:29:48 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.2585), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt
+2026-07-10 03:01:20 [INFO] Epoch 4/30 | train_loss=0.5448 | val_qwk=0.3131 | val_macro_acc=0.3574 | val_adjacent_acc=0.9035
+2026-07-10 03:01:21 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.3131), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\best_model.pt
+2026-07-10 03:32:56 [INFO] Epoch 5/30 | train_loss=0.5215 | val_qwk=0.2197 | val_macro_acc=0.3901 | val_adjacent_acc=0.7544
+2026-07-10 04:04:28 [INFO] Epoch 6/30 | train_loss=0.5196 | val_qwk=0.2627 | val_macro_acc=0.3693 | val_adjacent_acc=0.8263
+2026-07-10 04:36:07 [INFO] Epoch 7/30 | train_loss=0.4894 | val_qwk=0.3098 | val_macro_acc=0.3779 | val_adjacent_acc=0.8579
+2026-07-10 05:07:45 [INFO] Epoch 8/30 | train_loss=0.4766 | val_qwk=0.2148 | val_macro_acc=0.3444 | val_adjacent_acc=0.7544
+2026-07-10 05:39:23 [INFO] Epoch 9/30 | train_loss=0.4491 | val_qwk=0.2322 | val_macro_acc=0.3486 | val_adjacent_acc=0.8614
+2026-07-10 06:10:55 [INFO] Epoch 10/30 | train_loss=0.4281 | val_qwk=0.2794 | val_macro_acc=0.3650 | val_adjacent_acc=0.8386
+2026-07-10 06:42:30 [INFO] Epoch 11/30 | train_loss=0.4121 | val_qwk=0.2127 | val_macro_acc=0.3543 | val_adjacent_acc=0.7789
+2026-07-10 07:14:00 [INFO] Epoch 12/30 | train_loss=0.3905 | val_qwk=0.2632 | val_macro_acc=0.3779 | val_adjacent_acc=0.8228
+2026-07-10 07:14:00 [INFO] Early stopping tai epoch 12 (khong cai thien sau 8 epoch).
+2026-07-10 07:14:00 [INFO] Da nap lai checkpoint tot nhat (epoch 4) de danh gia cuoi cung.
+2026-07-10 07:16:47 [INFO] Da ghi ket qua vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\baseline_audio_ft_aug\results.json
