@@ -1,0 +1,355 @@
+{
+  "config": {
+    "audio_model_name": "facebook/wav2vec2-base",
+    "text_model_name": "bert-base-uncased",
+    "multimodal_checkpoint": "model/experiments/multimodal_fusion/best_model.pt",
+    "max_audio_seconds": 60.0,
+    "sampling_rate": 16000,
+    "max_text_length": 512,
+    "unfreeze_audio_top_n": 0,
+    "unfreeze_text_top_n": 0,
+    "batch_size": 8,
+    "grad_accum_steps": 2,
+    "lr_head": 0.0001,
+    "lr_encoder": 1e-05,
+    "weight_decay": 0.05,
+    "dropout": 0.3,
+    "attn_hidden": 256,
+    "trait_hidden": 128,
+    "num_heads": 8,
+    "diversity_weight": 0.02,
+    "max_epochs": 30,
+    "patience": 5,
+    "seed": 42,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "num_workers": 0,
+    "smoke_test_batches": 2,
+    "debug_max_samples": 0,
+    "output_dir": "model/experiments/view_specific_grounded",
+    "n_examples": 8,
+    "resume_from_checkpoint": "",
+    "v2_checkpoint": "model/experiments/view_specific_v2/best_model.pt",
+    "speechocean_max_audio_seconds": 12.0,
+    "pronunciation_weight": 1.0
+  },
+  "best_epoch": 1,
+  "best_val_qwk": 0.4177896273419309,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2751736333454723,
+      "train_holistic_loss": 0.2140662815477421,
+      "train_diversity_loss": 0.11145337793086448,
+      "train_pronunciation_mse": 0.05887828388028959,
+      "val_overall": {
+        "pcc": 0.4204672366727164,
+        "rmse": 0.9440487647232205,
+        "macro_accuracy": 0.43290699854143555,
+        "adjacent_accuracy": 0.8947368421052632,
+        "qwk": 0.4177896273419309
+      },
+      "speechocean_test_grounding": {
+        "pearson_r": 0.2765231379883677,
+        "pearson_p": 4.078625796939558e-45,
+        "mse": 0.04542565166515958,
+        "n": 2500
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2149996669545992,
+      "train_holistic_loss": 0.18860789836565062,
+      "train_diversity_loss": 0.10942641565325989,
+      "train_pronunciation_mse": 0.02420324027927509,
+      "val_overall": {
+        "pcc": 0.4071336184149867,
+        "rmse": 0.9597148699373931,
+        "macro_accuracy": 0.43390212210855006,
+        "adjacent_accuracy": 0.8859649122807017,
+        "qwk": 0.40598835201219574
+      },
+      "speechocean_test_grounding": {
+        "pearson_r": 0.29109058263742527,
+        "pearson_p": 5.128518667909525e-50,
+        "mse": 0.03741337709224337,
+        "n": 2500
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.19561102489259705,
+      "train_holistic_loss": 0.171427351261364,
+      "train_diversity_loss": 0.10341092862133215,
+      "train_pronunciation_mse": 0.0221154550618645,
+      "val_overall": {
+        "pcc": 0.4063955851779561,
+        "rmse": 0.9569688990161648,
+        "macro_accuracy": 0.4284340461810264,
+        "adjacent_accuracy": 0.887719298245614,
+        "qwk": 0.4044602433078337
+      },
+      "speechocean_test_grounding": {
+        "pearson_r": 0.34762198193766525,
+        "pearson_p": 6.323066597971727e-72,
+        "mse": 0.03362138649921564,
+        "n": 2500
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1781096609114711,
+      "train_holistic_loss": 0.15625339320012882,
+      "train_diversity_loss": 0.10373510988707195,
+      "train_pronunciation_mse": 0.019781566017877256,
+      "val_overall": {
+        "pcc": 0.40587614337862976,
+        "rmse": 0.9090191359227177,
+        "macro_accuracy": 0.43659764164509635,
+        "adjacent_accuracy": 0.8982456140350877,
+        "qwk": 0.4044402443731615
+      },
+      "speechocean_test_grounding": {
+        "pearson_r": 0.37585809688911614,
+        "pearson_p": 1.0337152029776238e-84,
+        "mse": 0.03172201988427716,
+        "n": 2500
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1684850516492751,
+      "train_holistic_loss": 0.14685951160517202,
+      "train_diversity_loss": 0.09947728127407938,
+      "train_pronunciation_mse": 0.019635994508584487,
+      "val_overall": {
+        "pcc": 0.3902551826994033,
+        "rmse": 0.9205261653275433,
+        "macro_accuracy": 0.4259764421299149,
+        "adjacent_accuracy": 0.9017543859649123,
+        "qwk": 0.38872976753480304
+      },
+      "speechocean_test_grounding": {
+        "pearson_r": 0.38459947520520843,
+        "pearson_p": 6.1538345670190426e-89,
+        "mse": 0.030099228057165077,
+        "n": 2500
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.15633856588557585,
+      "train_holistic_loss": 0.13593886203285474,
+      "train_diversity_loss": 0.09557509380045222,
+      "train_pronunciation_mse": 0.018488201908350214,
+      "val_overall": {
+        "pcc": 0.3600829383104411,
+        "rmse": 0.9271726499455306,
+        "macro_accuracy": 0.40016582182916305,
+        "adjacent_accuracy": 0.8859649122807017,
+        "qwk": 0.35214952750755024
+      },
+      "speechocean_test_grounding": {
+        "pearson_r": 0.37398040818482925,
+        "pearson_p": 8.039010696698753e-84,
+        "mse": 0.0292531596510775,
+        "n": 2500
+      }
+    }
+  ],
+  "val_metrics": {
+    "pcc": 0.4204672366727164,
+    "rmse": 0.9440487647232205,
+    "macro_accuracy": 0.43290699854143555,
+    "adjacent_accuracy": 0.8947368421052632,
+    "qwk": 0.4177896273419309
+  },
+  "val_per_band": [
+    {
+      "band": "A2_0",
+      "n": 61,
+      "accuracy": 0.18032786885245902,
+      "adjacent_accuracy": 0.6721311475409836,
+      "rmse": 1.4876541110413941
+    },
+    {
+      "band": "B1_1",
+      "n": 133,
+      "accuracy": 0.49624060150375937,
+      "adjacent_accuracy": 0.9022556390977443,
+      "rmse": 0.8927443537782849
+    },
+    {
+      "band": "B1_2",
+      "n": 280,
+      "accuracy": 0.48214285714285715,
+      "adjacent_accuracy": 0.9642857142857143,
+      "rmse": 0.7905694150420949
+    },
+    {
+      "band": "B2_0",
+      "n": 96,
+      "accuracy": 0.5729166666666666,
+      "adjacent_accuracy": 0.8229166666666666,
+      "rmse": 0.9789450103725609
+    }
+  ],
+  "val_confusion_matrix": [
+    [
+      11,
+      30,
+      15,
+      5
+    ],
+    [
+      13,
+      66,
+      41,
+      13
+    ],
+    [
+      10,
+      65,
+      135,
+      70
+    ],
+    [
+      0,
+      17,
+      24,
+      55
+    ]
+  ],
+  "test_metrics": {
+    "pcc": 0.3874672802011053,
+    "rmse": 0.9721293437567389,
+    "macro_accuracy": 0.386020536887303,
+    "adjacent_accuracy": 0.8847517730496454,
+    "qwk": 0.3846928499496476
+  },
+  "test_per_band": [
+    {
+      "band": "A2_0",
+      "n": 61,
+      "accuracy": 0.11475409836065574,
+      "adjacent_accuracy": 0.6721311475409836,
+      "rmse": 1.4257583544366492
+    },
+    {
+      "band": "B1_1",
+      "n": 129,
+      "accuracy": 0.4728682170542636,
+      "adjacent_accuracy": 0.8604651162790697,
+      "rmse": 0.9724898118276238
+    },
+    {
+      "band": "B1_2",
+      "n": 278,
+      "accuracy": 0.4460431654676259,
+      "adjacent_accuracy": 0.9388489208633094,
+      "rmse": 0.8587258421303309
+    },
+    {
+      "band": "B2_0",
+      "n": 96,
+      "accuracy": 0.5104166666666666,
+      "adjacent_accuracy": 0.8958333333333334,
+      "rmse": 0.924211375534118
+    }
+  ],
+  "test_confusion_matrix": [
+    [
+      7,
+      34,
+      18,
+      2
+    ],
+    [
+      10,
+      61,
+      40,
+      18
+    ],
+    [
+      17,
+      64,
+      124,
+      73
+    ],
+    [
+      1,
+      9,
+      37,
+      49
+    ]
+  ],
+  "speechocean_pronunciation_grounding_test": {
+    "pearson_r": 0.2765231379883677,
+    "pearson_p": 4.078625796939558e-45,
+    "mse": 0.04542565166515958,
+    "n": 2500
+  },
+  "trait_interpretability_correlations": {
+    "fluency_vs_speaking_rate": {
+      "r": 0.15848819346333357,
+      "p": 0.0001571758340565361,
+      "n": 564
+    },
+    "fluency_vs_hesitation_rate": {
+      "r": -0.008205001918883164,
+      "p": 0.8458400119451306,
+      "n": 564
+    },
+    "pronunciation_vs_wer": {
+      "r": -0.03304948778279581,
+      "p": 0.4334189461856208,
+      "n": 564
+    },
+    "content_vs_ttr": {
+      "r": 0.040530104433907574,
+      "p": 0.33665474547339597,
+      "n": 564
+    },
+    "content_vs_n_words": {
+      "r": 0.011795304244219597,
+      "p": 0.7798525401196112,
+      "n": 564
+    },
+    "coherence_vs_avg_sentence_len": {
+      "r": 0.09819192174931504,
+      "p": 0.01967996612172727,
+      "n": 564
+    },
+    "coherence_vs_n_words": {
+      "r": -0.14426004204715162,
+      "p": 0.0005895513847997635,
+      "n": 564
+    }
+  },
+  "trait_cross_correlation_matrix": {
+    "fluency": {
+      "fluency": 1.0,
+      "pronunciation": 0.0694,
+      "coherence": 0.0759,
+      "content": 0.079
+    },
+    "pronunciation": {
+      "fluency": 0.0694,
+      "pronunciation": 1.0,
+      "coherence": 0.0797,
+      "content": -0.0667
+    },
+    "coherence": {
+      "fluency": 0.0759,
+      "pronunciation": 0.0797,
+      "coherence": 1.0,
+      "content": 0.077
+    },
+    "content": {
+      "fluency": 0.079,
+      "pronunciation": -0.0667,
+      "coherence": 0.077,
+      "content": 1.0
+    }
+  }
+}

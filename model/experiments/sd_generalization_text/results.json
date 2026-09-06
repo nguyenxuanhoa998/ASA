@@ -1,0 +1,79 @@
+{
+  "n_sm_train_speakers": 668,
+  "n_sd_samples_total": 810,
+  "n_sd_samples_overlap_excluded": 562,
+  "n_sd_speakers_overlap_excluded": 281,
+  "n_sd_samples_evaluated": 248,
+  "sd_metrics": {
+    "pcc": 0.11835429105621242,
+    "rmse": 1.158767420789811,
+    "macro_accuracy": 0.2548820928518791,
+    "adjacent_accuracy": 0.8145161290322581,
+    "qwk": 0.040925349561016344
+  },
+  "sd_per_band": [
+    {
+      "band": "A2_0",
+      "n": 36,
+      "accuracy": 0.0,
+      "adjacent_accuracy": 1.0,
+      "rmse": 1.0
+    },
+    {
+      "band": "B1_1",
+      "n": 46,
+      "accuracy": 0.9347826086956522,
+      "adjacent_accuracy": 1.0,
+      "rmse": 0.2553769592276246
+    },
+    {
+      "band": "B1_2",
+      "n": 118,
+      "accuracy": 0.0847457627118644,
+      "adjacent_accuracy": 0.9915254237288136,
+      "rmse": 0.9698855427841447
+    },
+    {
+      "band": "B2_0",
+      "n": 48,
+      "accuracy": 0.0,
+      "adjacent_accuracy": 0.0625,
+      "rmse": 1.9525624189766635
+    }
+  ],
+  "sd_confusion_matrix": [
+    [
+      0,
+      36,
+      0,
+      0
+    ],
+    [
+      2,
+      43,
+      1,
+      0
+    ],
+    [
+      1,
+      107,
+      10,
+      0
+    ],
+    [
+      0,
+      45,
+      3,
+      0
+    ]
+  ],
+  "sm_test_metrics_for_comparison": {
+    "pcc": 0.3336719438504456,
+    "rmse": 1.0552133326038695,
+    "macro_accuracy": 0.37458004431376746,
+    "adjacent_accuracy": 0.8634751773049646,
+    "qwk": 0.32933170238469434
+  },
+  "qwk_gap_sd_minus_sm": -0.288406352823678,
+  "note": "Danh gia tren gold transcript SD (khong qua Whisper), trong khi text_bert duoc train tren whisper_transcript cua SM - co lech mien nhe can luu y khi dien giai."
+}

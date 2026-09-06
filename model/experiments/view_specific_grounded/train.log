@@ -1,0 +1,67 @@
+2026-07-19 11:41:56 [INFO] Device: cuda
+2026-07-19 11:41:56 [INFO] GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+2026-07-19 11:41:56 [INFO] Split train: 2679 mau
+2026-07-19 11:41:56 [INFO] Split val: 570 mau
+2026-07-19 11:41:56 [INFO] Split test: 564 mau
+2026-07-19 11:41:56 [INFO] SpeechOcean split train: 2500 mau
+2026-07-19 11:41:56 [INFO] SpeechOcean split test: 2500 mau
+2026-07-19 11:41:58 [INFO] Chay smoke test truoc khi train full...
+2026-07-19 11:42:01 [INFO] Da nap 'wav2vec2' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:01 [INFO] Da nap 'bert' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:02 [INFO] Da nap 'fusion.cross_attn' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:02 [INFO] Da nap 'fusion.audio_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:02 [INFO] Da nap 'fusion.text_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:02 [INFO] Da nap 'fusion.fusion_proj' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:02 [INFO] Da nap 'fusion.head' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:03 [INFO] Da nap 'fusion.audio_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:03 [INFO] Da nap 'fusion.text_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:04 [INFO] Da nap TOAN BO trong so tu view_specific_v2 checkpoint D:\Hoa\ideaProject\nckh thay thang\model\experiments\view_specific_v2\best_model.pt (epoch 1, khop kien truc 100%).
+2026-07-19 11:42:40 [INFO] Smoke test OK voi batch_size=8, max_audio_seconds=60.0, speechocean_max_audio_seconds=12.0
+2026-07-19 11:42:40 [INFO] Cau hinh cuoi cung: {'audio_model_name': 'facebook/wav2vec2-base', 'text_model_name': 'bert-base-uncased', 'multimodal_checkpoint': 'model/experiments/multimodal_fusion/best_model.pt', 'max_audio_seconds': 60.0, 'sampling_rate': 16000, 'max_text_length': 512, 'unfreeze_audio_top_n': 0, 'unfreeze_text_top_n': 0, 'batch_size': 8, 'grad_accum_steps': 2, 'lr_head': 0.0001, 'lr_encoder': 1e-05, 'weight_decay': 0.05, 'dropout': 0.3, 'attn_hidden': 256, 'trait_hidden': 128, 'num_heads': 8, 'diversity_weight': 0.02, 'max_epochs': 30, 'patience': 5, 'seed': 42, 'fp16': True, 'gradient_checkpointing': True, 'num_workers': 0, 'smoke_test_batches': 2, 'debug_max_samples': 0, 'output_dir': 'model/experiments/view_specific_grounded', 'n_examples': 8, 'resume_from_checkpoint': '', 'v2_checkpoint': 'model/experiments/view_specific_v2/best_model.pt', 'speechocean_max_audio_seconds': 12.0, 'pronunciation_weight': 1.0}
+2026-07-19 11:42:43 [INFO] Da nap 'wav2vec2' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:44 [INFO] Da nap 'bert' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:44 [INFO] Da nap 'fusion.cross_attn' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:44 [INFO] Da nap 'fusion.audio_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:44 [INFO] Da nap 'fusion.text_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:45 [INFO] Da nap 'fusion.fusion_proj' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:45 [INFO] Da nap 'fusion.head' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:45 [INFO] Da nap 'fusion.audio_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:45 [INFO] Da nap 'fusion.text_pooling' tu D:\Hoa\ideaProject\nckh thay thang\model\experiments\multimodal_fusion\best_model.pt (epoch 3).
+2026-07-19 11:42:47 [INFO] Da nap TOAN BO trong so tu view_specific_v2 checkpoint D:\Hoa\ideaProject\nckh thay thang\model\experiments\view_specific_v2\best_model.pt (epoch 1, khop kien truc 100%).
+2026-07-19 11:42:47 [INFO] Class weights (A2_0,B1_1,B1_2,B2_0): [2.3834519386291504, 1.0750401020050049, 0.5097032189369202, 1.4528199434280396]
+2026-07-19 12:44:24 [INFO] Epoch 1/30 | train_loss=0.2752 (holistic=0.2141, diversity=0.1115, pron_mse=0.0589) | val_qwk=0.4178 | val_macro_acc=0.4329 | so_test_pron_r=0.2765 (mse=0.0454)
+2026-07-19 12:44:25 [INFO]   -> Checkpoint moi tot nhat (val_qwk=0.4178), da luu vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\view_specific_grounded\best_model.pt
+2026-07-19 13:47:24 [INFO] Epoch 2/30 | train_loss=0.2150 (holistic=0.1886, diversity=0.1094, pron_mse=0.0242) | val_qwk=0.4060 | val_macro_acc=0.4339 | so_test_pron_r=0.2911 (mse=0.0374)
+2026-07-19 14:49:34 [INFO] Epoch 3/30 | train_loss=0.1956 (holistic=0.1714, diversity=0.1034, pron_mse=0.0221) | val_qwk=0.4045 | val_macro_acc=0.4284 | so_test_pron_r=0.3476 (mse=0.0336)
+2026-07-19 15:50:47 [INFO] Epoch 4/30 | train_loss=0.1781 (holistic=0.1563, diversity=0.1037, pron_mse=0.0198) | val_qwk=0.4044 | val_macro_acc=0.4366 | so_test_pron_r=0.3759 (mse=0.0317)
+2026-07-19 16:51:40 [INFO] Epoch 5/30 | train_loss=0.1685 (holistic=0.1469, diversity=0.0995, pron_mse=0.0196) | val_qwk=0.3887 | val_macro_acc=0.4260 | so_test_pron_r=0.3846 (mse=0.0301)
+2026-07-19 17:53:59 [INFO] Epoch 6/30 | train_loss=0.1563 (holistic=0.1359, diversity=0.0956, pron_mse=0.0185) | val_qwk=0.3521 | val_macro_acc=0.4002 | so_test_pron_r=0.3740 (mse=0.0293)
+2026-07-19 17:53:59 [INFO] Early stopping tai epoch 6 (khong cai thien sau 5 epoch).
+2026-07-19 17:54:00 [INFO] Da nap lai checkpoint tot nhat (epoch 1) de danh gia cuoi cung.
+2026-07-19 18:14:25 [INFO] 
+=== Tuong quan proxy trait <-> dac trung dien giai duoc (TEST, khong co ground-truth analytic nen chi mang tinh tham khao dinh tinh) ===
+2026-07-19 18:14:25 [INFO]   fluency_vs_speaking_rate: r=+0.158 (p=0.0002, n=564)
+2026-07-19 18:14:25 [INFO]   fluency_vs_hesitation_rate: r=-0.008 (p=0.8458, n=564)
+2026-07-19 18:14:25 [INFO]   pronunciation_vs_wer: r=-0.033 (p=0.4334, n=564)
+2026-07-19 18:14:25 [INFO]   content_vs_ttr: r=+0.041 (p=0.3367, n=564)
+2026-07-19 18:14:25 [INFO]   content_vs_n_words: r=+0.012 (p=0.7799, n=564)
+2026-07-19 18:14:25 [INFO]   coherence_vs_avg_sentence_len: r=+0.098 (p=0.0197, n=564)
+2026-07-19 18:14:25 [INFO]   coherence_vs_n_words: r=-0.144 (p=0.0006, n=564)
+2026-07-19 18:14:25 [INFO] 
+=== Ma tran tuong quan cheo giua 4 trait (TEST) ===
+2026-07-19 18:14:25 [INFO]                fluency  pronunciation  coherence  content
+fluency          1.000          0.069      0.076    0.079
+pronunciation    0.069          1.000      0.080   -0.067
+coherence        0.076          0.080      1.000    0.077
+content          0.079         -0.067      0.077    1.000
+2026-07-19 18:14:25 [INFO] 
+=== Vi du 8 hoc sinh kem 4 trait score (TEST) ===
+2026-07-19 18:14:25 [INFO] ID=SM_THA_SMK2_049_B1_1 band=B1_1 holistic(true=1, pred=1) | fluency=-0.098 pronunciation=0.266 coherence=-0.264 content=0.208 | speaking_rate=1.42 wps, wer=0.4608695652173913
+2026-07-19 18:14:25 [INFO] ID=SM_TWN_PTJ2_069_B1_1 band=B1_1 holistic(true=1, pred=1) | fluency=-0.106 pronunciation=0.289 coherence=-0.161 content=-0.172 | speaking_rate=1.18 wps, wer=0.3382352941176471
+2026-07-19 18:14:25 [INFO] ID=SM_PAK_PTJ1_073_B1_2 band=B1_2 holistic(true=2, pred=2) | fluency=-0.091 pronunciation=0.052 coherence=-0.320 content=-0.127 | speaking_rate=2.42 wps, wer=0.1746987951807229
+2026-07-19 18:14:25 [INFO] ID=SM_THA_SMK1_048_B1_2 band=B1_2 holistic(true=2, pred=1) | fluency=-0.133 pronunciation=0.351 coherence=-0.060 content=0.473 | speaking_rate=1.33 wps, wer=0.48314606741573035
+2026-07-19 18:14:25 [INFO] ID=SM_TWN_PTJ2_073_B1_2 band=B1_2 holistic(true=2, pred=1) | fluency=-0.164 pronunciation=0.195 coherence=-0.107 content=-0.264 | speaking_rate=1.55 wps, wer=0.18269230769230768
+2026-07-19 18:14:25 [INFO] ID=SM_JPN_SMK2_009_B2_0 band=B2_0 holistic(true=3, pred=1) | fluency=0.281 pronunciation=0.312 coherence=-0.045 content=0.265 | speaking_rate=1.11 wps, wer=0.25316455696202533
+2026-07-19 18:14:25 [INFO] ID=SM_JPN_SMK2_149_B2_0 band=B2_0 holistic(true=3, pred=3) | fluency=0.021 pronunciation=0.271 coherence=0.013 content=0.063 | speaking_rate=1.69 wps, wer=0.3305084745762712
+2026-07-19 18:14:25 [INFO] ID=SM_TWN_SMK1_040_B2_0 band=B2_0 holistic(true=3, pred=3) | fluency=-0.155 pronunciation=0.199 coherence=0.145 content=0.244 | speaking_rate=1.17 wps, wer=0.22988505747126436
+2026-07-19 18:14:25 [INFO] Da ghi ket qua vao D:\Hoa\ideaProject\nckh thay thang\model\experiments\view_specific_grounded\results.json

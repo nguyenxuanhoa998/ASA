@@ -249,8 +249,12 @@ class ASAAudioModel(nn.Module):
             self.wav2vec2.config.mask_feature_prob = config.spec_augment_feature_prob
             self.wav2vec2.config.mask_feature_length = config.spec_augment_feature_length
 
+        # transformers moi mac dinh gradient_checkpointing=True ngay tu from_pretrained() -> phai
+        # TAT tuong minh khi encoder dong bang de tranh tinh toan thua/loi trong duong no_grad.
         if config.gradient_checkpointing and config.unfreeze_top_n_layers > 0:
             self.wav2vec2.gradient_checkpointing_enable()
+        else:
+            self.wav2vec2.gradient_checkpointing_disable()
 
         hidden_size = self.wav2vec2.config.hidden_size
         self.pooling = AttentivePooling(hidden_size, config.attn_hidden)

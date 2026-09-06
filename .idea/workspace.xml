@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="5f1306c2-3429-4120-b1be-477bf1285351" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/model/scripts/generate_whisper_transcripts.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/scripts/generate_whisper_transcripts.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/scripts/train_baseline_audio.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/scripts/train_baseline_audio.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/scripts/train_multimodal.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/scripts/train_multimodal.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6
+}]]></component>
+  <component name="ProjectId" id="3H52twxArBfttxTmOjgB9TRJsRf" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "last_opened_file_path": "D:/Hoa/ideaProject/nckh thay thang"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-2653e85de345-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.31033.139" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5f1306c2-3429-4120-b1be-477bf1285351" name="Changes" comment="" />
+      <created>1785143830017</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1785143830017</updated>
+    </task>
+    <servers />
+  </component>
+</project>

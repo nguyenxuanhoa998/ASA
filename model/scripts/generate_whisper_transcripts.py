@@ -27,14 +27,23 @@ MODEL_FALLBACK_CHAIN = ["large-v3", "medium"]
 COMPUTE_TYPE = "int8_float16"
 CEFR_BAND_ORDER = ["A2_0", "B1_1", "B1_2", "B2_0", "NA"]
 
-# ctranslate2 (faster-whisper backend) tren Windows can cac DLL CUDA runtime nay; dam bao co the
-# tim thay du chua cai dat kieu nao (PATH, cung thu muc package, ...).
-_NVIDIA_SITE_PACKAGES = Path(sys.prefix) / "Lib" / "site-packages" / "nvidia"
-for _sub in ("cublas", "cudnn", "cuda_nvrtc", "cuda_runtime", "nvjitlink"):
-    _bin_dir = _NVIDIA_SITE_PACKAGES / _sub / "bin"
-    if _bin_dir.is_dir():
-        os.add_dll_directory(str(_bin_dir))
-        os.environ["PATH"] = str(_bin_dir) + os.pathsep + os.environ.get("PATH", "")
+def setup_ctranslate2_dll_dirs():
+    """ctranslate2 (faster-whisper backend) tren Windows can cac DLL CUDA runtime nay; dam bao co
+    the tim thay du chua cai dat kieu nao (PATH, cung thu muc package, ...).
+
+    QUAN TRONG: chi goi ham nay khi thuc su chay faster-whisper (tu main(), khong o module scope).
+    Neu chay o module-level thi moi script khac chi import tu file nay (vi du de dung lai
+    normalize_text) se vo tinh chen thu muc DLL nvidia-cudnn-cu12 (ban standalone) len dau PATH,
+    khien torch nap nham sublibrary cuDNN khac phien ban voi ban torch tu bundle -> loi
+    CUDNN_STATUS_SUBLIBRARY_VERSION_MISMATCH khi goi conv1d o cac script khac (da gap phai voi
+    train_view_specific.py).
+    """
+    nvidia_site_packages = Path(sys.prefix) / "Lib" / "site-packages" / "nvidia"
+    for sub in ("cublas", "cudnn", "cuda_nvrtc", "cuda_runtime", "nvjitlink"):
+        bin_dir = nvidia_site_packages / sub / "bin"
+        if bin_dir.is_dir():
+            os.add_dll_directory(str(bin_dir))
+            os.environ["PATH"] = str(bin_dir) + os.pathsep + os.environ.get("PATH", "")
 
 
 def log(msg: str):
@@ -97,6 +106,7 @@ def parse_args():
 
 
 def main():
+    setup_ctranslate2_dll_dirs()
     args = parse_args()
     output_csv = Path(args.output_csv)
     output_dir = Path(args.output_dir)

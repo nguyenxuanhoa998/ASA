@@ -291,11 +291,16 @@ class JointFusionModel(nn.Module):
         self.bert = AutoModel.from_pretrained(config.text_model_name)
         self._freeze_bert(config.unfreeze_text_top_n)
 
-        if config.gradient_checkpointing:
-            if config.unfreeze_audio_top_n > 0:
-                self.wav2vec2.gradient_checkpointing_enable()
-            if config.unfreeze_text_top_n > 0:
-                self.bert.gradient_checkpointing_enable()
+        # transformers moi mac dinh gradient_checkpointing=True ngay tu from_pretrained() -> phai
+        # TAT tuong minh khi encoder dong bang de tranh tinh toan thua/loi trong duong no_grad.
+        if config.gradient_checkpointing and config.unfreeze_audio_top_n > 0:
+            self.wav2vec2.gradient_checkpointing_enable()
+        else:
+            self.wav2vec2.gradient_checkpointing_disable()
+        if config.gradient_checkpointing and config.unfreeze_text_top_n > 0:
+            self.bert.gradient_checkpointing_enable()
+        else:
+            self.bert.gradient_checkpointing_disable()
 
         hidden_size = self.wav2vec2.config.hidden_size
         self.fusion = FusionCore(hidden_size, config.attn_hidden, config.num_heads, num_classes, config.dropout)
