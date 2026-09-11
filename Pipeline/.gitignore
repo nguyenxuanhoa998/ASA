@@ -1,0 +1,31 @@
+# Du lieu goc ICNALE -- co ban quyen, chi phat cho nguoi dung da dang ky.
+# Khong bao gio dua len repo cong khai.
+dataset/
+
+# Ket qua sinh ra tu notebook 01 -- tao lai duoc. Chi giu lai tren repo:
+#   data/splits/speakers.json        bang chia nguoi noi (chi co ma, khong co noi dung)
+#   data/manifests/gra_*.jsonl       diem cham GRA
+# Loai: sm.jsonl / sm_asr.jsonl chua nguyen van transcript ICNALE (ban quyen), WAV 16 kHz, log.
+data/manifests/sm.jsonl
+data/manifests/sm_asr.jsonl
+data/audio16k/
+data/logs/
+
+# Checkpoint model
+*.pt
+*.ckpt
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# He dieu hanh / IDE
+desktop.ini
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
