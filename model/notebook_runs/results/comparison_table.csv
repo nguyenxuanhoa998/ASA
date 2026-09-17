@@ -1,0 +1,7 @@
+Model,PCC,RMSE,MacroAcc,AdjAcc,QWK,Params(M)
+baseline_audio,0.236,0.902,0.303,0.908,0.202,94.87
+text_bert,0.334,1.055,0.375,0.863,0.329,109.98
+multimodal_fusion,0.351,1.004,0.375,0.876,0.344,210.45
+view_specific_v2,0.347,1.032,0.365,0.853,0.345,211.24
+view_specific_grounded,0.387,0.972,0.386,0.885,0.385,211.24
+view_specific_audio_only,0.234,0.973,0.309,0.879,0.227,95.46
